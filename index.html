@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Partenaire Dozie — Buy & sell with local shops across Cameroon and Nigeria</title>
+<meta name="description" content="Partenaire Dozie is an online marketplace connecting trusted local shops with buyers in Cameroon and Nigeria. Order goods, pay securely online, and stay protected with escrow and a clear dispute process." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#102347;
+    --navy-2:#19305f;
+    --gold:#E6A532;
+    --gold-deep:#c98a1d;
+    --ink:#1A2233;
+    --slate:#5B6675;
+    --mist:#F4F7FB;
+    --line:#E4E9F1;
+    --green:#1F8A5B;
+    --paper:#ffffff;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"Inter",system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:"Sora",sans-serif;line-height:1.15;margin:0;color:var(--navy);}
+  p{margin:0 0 1rem;}
+  a{color:var(--navy);}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    font-family:"Sora",sans-serif;font-weight:600;font-size:.78rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--gold-deep);margin-bottom:.6rem;
+  }
+
+  /* header */
+  header.site{
+    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:var(--maxw);margin:0 auto;}
+  .brand{display:flex;align-items:center;gap:11px;font-family:"Sora",sans-serif;font-weight:700;color:var(--navy);font-size:1.12rem;text-decoration:none;}
+  .mark{
+    width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+    background:linear-gradient(150deg,var(--navy),var(--navy-2));color:var(--gold);
+    font-family:"Sora",sans-serif;font-weight:800;font-size:1.05rem;
+  }
+  .nav-links{display:flex;gap:26px;align-items:center;}
+  .nav-links a{color:var(--slate);text-decoration:none;font-size:.93rem;font-weight:500;}
+  .nav-links a:hover{color:var(--navy);}
+  .btn{
+    display:inline-block;background:var(--gold);color:#23170a;text-decoration:none;
+    font-family:"Sora",sans-serif;font-weight:600;font-size:.92rem;
+    padding:11px 20px;border-radius:10px;border:1px solid var(--gold-deep);
+    transition:transform .12s ease, background .12s ease;
+  }
+  .btn:hover{background:var(--gold-deep);color:#fff;transform:translateY(-1px);}
+  .btn.ghost{background:transparent;color:var(--navy);border:1px solid var(--line);}
+  .btn.ghost:hover{border-color:var(--navy);color:var(--navy);background:#fff;}
+  @media(max-width:760px){.nav-links a:not(.btn){display:none;}}
+
+  /* hero */
+  .hero{background:linear-gradient(170deg,#0d1f40 0%,#16284f 60%,#1b3160 100%);color:#eaf0fb;position:relative;overflow:hidden;}
+  .hero::after{
+    content:"";position:absolute;right:-160px;top:-120px;width:480px;height:480px;border-radius:50%;
+    background:radial-gradient(circle at center, rgba(230,165,50,.28), transparent 62%);
+  }
+  .hero .wrap{padding:84px 24px 76px;position:relative;z-index:2;}
+  .hero h1{color:#fff;font-size:clamp(2.1rem,5vw,3.5rem);font-weight:800;letter-spacing:-.5px;max-width:18ch;}
+  .hero p.lead{color:#c7d3ec;font-size:1.18rem;max-width:54ch;margin-top:1.1rem;}
+  .hero .eyebrow{color:var(--gold);}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px;}
+  .trust-strip{display:flex;gap:28px;flex-wrap:wrap;margin-top:46px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14);}
+  .trust-strip div{font-size:.92rem;color:#c7d3ec;}
+  .trust-strip b{color:#fff;font-family:"Sora",sans-serif;font-weight:600;display:block;font-size:1.05rem;}
+
+  /* sections */
+  section{padding:72px 0;}
+  section.alt{background:var(--mist);}
+  .sec-head{max-width:60ch;margin-bottom:42px;}
+  .sec-head h2{font-size:clamp(1.6rem,3.2vw,2.25rem);font-weight:700;}
+  .sec-head p{color:var(--slate);font-size:1.08rem;margin-top:.8rem;}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+  @media(max-width:780px){.grid2{grid-template-columns:1fr;}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px;}
+  .card h3{font-size:1.22rem;font-weight:600;margin-bottom:.5rem;}
+  .card p{color:var(--slate);margin-bottom:0;}
+  .card .tag{font-family:"Sora",sans-serif;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;display:block;margin-bottom:14px;}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;counter-reset:step;}
+  @media(max-width:880px){.steps{grid-template-columns:1fr 1fr;}}
+  @media(max-width:520px){.steps{grid-template-columns:1fr;}}
+  .step{position:relative;padding:24px 18px;background:#fff;border:1px solid var(--line);border-radius:14px;}
+  .step .num{
+    width:32px;height:32px;border-radius:8px;background:var(--navy);color:var(--gold);
+    font-family:"Sora",sans-serif;font-weight:700;display:grid;place-items:center;font-size:.95rem;margin-bottom:14px;
+  }
+  .step h4{font-family:"Sora",sans-serif;font-size:1rem;color:var(--navy);margin:0 0 6px;font-weight:600;}
+  .step p{font-size:.9rem;color:var(--slate);margin:0;}
+
+  /* pay pills */
+  .pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+  .pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:.88rem;font-weight:500;color:var(--ink);}
+  .secure-note{display:flex;align-items:center;gap:10px;margin-top:22px;color:var(--green);font-weight:500;font-size:.95rem;}
+  .secure-note span.dot{width:9px;height:9px;border-radius:50%;background:var(--green);display:inline-block;}
+
+  /* pricing */
+  .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  @media(max-width:780px){.price-grid{grid-template-columns:1fr;}}
+  .price{border:1px solid var(--line);border-radius:16px;padding:30px;background:#fff;}
+  .price.featured{border:1.5px solid var(--gold);box-shadow:0 10px 30px rgba(16,35,71,.07);}
+  .price h3{font-size:1.2rem;}
+  .price .amt{font-family:"Sora",sans-serif;font-size:1.7rem;color:var(--navy);font-weight:700;margin:10px 0 4px;}
+  .price ul{list-style:none;padding:0;margin:16px 0 0;}
+  .price li{padding:7px 0 7px 26px;position:relative;color:var(--slate);font-size:.95rem;border-top:1px solid var(--line);}
+  .price li:first-child{border-top:0;}
+  .price li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700;}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:start;}
+  @media(max-width:780px){.contact-grid{grid-template-columns:1fr;}}
+  .contact-card{background:var(--navy);color:#dce5f5;border-radius:18px;padding:34px;}
+  .contact-card h3{color:#fff;font-size:1.35rem;}
+  .contact-line{display:flex;gap:12px;align-items:flex-start;margin-top:18px;font-size:.98rem;}
+  .contact-line .lbl{font-family:"Sora",sans-serif;font-weight:600;color:var(--gold);min-width:96px;}
+  .contact-card a{color:#fff;}
+
+  /* legal */
+  .legal{font-size:.95rem;color:var(--slate);}
+  .legal h2{font-size:1.5rem;margin-bottom:6px;}
+  .legal h3{font-size:1.05rem;color:var(--navy);margin:26px 0 6px;font-family:"Sora",sans-serif;font-weight:600;}
+  .legal p{margin-bottom:.9rem;}
+  .legal .updated{font-size:.85rem;color:var(--slate);font-style:italic;margin-bottom:24px;}
+  hr.div{border:0;border-top:1px solid var(--line);margin:0;}
+
+  /* footer */
+  footer.site{background:#0c1a36;color:#9fb0cf;padding:48px 0 36px;}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;}
+  footer .brand{color:#fff;}
+  footer a{color:#c4d1e8;text-decoration:none;font-size:.92rem;}
+  footer a:hover{color:#fff;}
+  .foot-links{display:flex;gap:22px;flex-wrap:wrap;}
+  .foot-legal{width:100%;border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-top:22px;font-size:.86rem;color:#8294b5;}
+  .foot-legal b{color:#cdd9ee;font-weight:600;}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="#top"><span class="mark">PD</span> Partenaire&nbsp;Dozie</a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#how">How it works</a>
+      <a href="#payments">Payments</a>
+      <a href="#pricing">Pricing</a>
+      <a class="btn" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<a id="top"></a>
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Marketplace · Cameroon &amp; Nigeria</div>
+    <h1>Buy and sell with trusted local shops — online.</h1>
+    <p class="lead">Partenaire Dozie connects everyday buyers with real neighbourhood shops across Cameroon and Nigeria. Order what you need, pay securely online, and stay protected from order to delivery.</p>
+    <div class="cta-row">
+      <a class="btn" href="#contact">Get in touch</a>
+      <a class="btn ghost" href="#how" style="color:#eaf0fb;border-color:rgba(255,255,255,.3);">See how it works</a>
+    </div>
+    <div class="trust-strip">
+      <div><b>2 countries</b>Cameroon &amp; Nigeria</div>
+      <div><b>Secure payments</b>Mobile Money, OPay &amp; card</div>
+      <div><b>Buyer protection</b>Escrow &amp; disputes</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">What we do</div>
+      <h2>A simple, trusted way to trade with local shops</h2>
+      <p>Partenaire Dozie is an online marketplace where independent shops list their products and buyers place orders and pay online. Our companion app, Mon Partenaire, gives those shops the point-of-sale and business tools they need to manage stock, sales, and customers — so the goods you order are real, tracked, and ready.</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <span class="tag">For buyers</span>
+        <h3>Order from shops you can trust</h3>
+        <p>Browse real shops near you, place an order, and pay securely with mobile money, OPay, or card. Your payment is protected until your order is delivered and confirmed.</p>
+      </div>
+      <div class="card">
+        <span class="tag">For shops</span>
+        <h3>Sell more, managed simply</h3>
+        <p>Shops run on Mon Partenaire — recording sales, tracking inventory and customer credit, and receiving online orders from Partenaire Dozie, all in one place.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">How it works</div>
+      <h2>Protected from order to delivery</h2>
+      <p>Every online order follows the same simple, secure path — so both the buyer and the shop are protected.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h4>Browse &amp; order</h4><p>Find a shop and place your order in the app.</p></div>
+      <div class="step"><div class="num">2</div><h4>Pay securely</h4><p>Pay online by Mobile Money, OPay, or card.</p></div>
+      <div class="step"><div class="num">3</div><h4>Held in escrow</h4><p>Your payment is held safely, not released yet.</p></div>
+      <div class="step"><div class="num">4</div><h4>Shop delivers</h4><p>The shop prepares and delivers your order.</p></div>
+      <div class="step"><div class="num">5</div><h4>Confirm &amp; release</h4><p>You confirm delivery; the shop is paid.</p></div>
+    </div>
+    <p style="margin-top:22px;color:var(--slate);max-width:60ch;">If something goes wrong, you can raise a dispute before funds are released and request a refund — see our <a href="#refunds">Refund &amp; Dispute Policy</a>.</p>
+  </div>
+</section>
+
+<!-- PAYMENTS -->
+<section id="payments">
+  <div class="wrap">
+    <div class="grid2" style="align-items:center;gap:46px;">
+      <div>
+        <div class="eyebrow">Payments &amp; security</div>
+        <h2 style="font-size:clamp(1.6rem,3.2vw,2.25rem);">Safe, familiar ways to pay</h2>
+        <p style="color:var(--slate);font-size:1.06rem;margin-top:.8rem;">Buyers pay with the methods they already use every day. Payments are processed securely by our trusted payment partner, Flutterwave, and protected by escrow until the order is confirmed.</p>
+        <div class="pills">
+          <span class="pill">Mobile Money (MTN &amp; Orange)</span>
+          <span class="pill">OPay</span>
+          <span class="pill">Bank transfer</span>
+          <span class="pill">Debit / credit card</span>
+        </div>
+        <div class="secure-note"><span class="dot"></span> Payments processed securely via Flutterwave · funds protected by escrow</div>
+      </div>
+      <div class="card" style="background:var(--mist);border:none;">
+        <h3 style="margin-bottom:14px;">Why your money is safe</h3>
+        <p style="color:var(--slate);">When you pay for an order, the money is held in escrow — it is only released to the shop after you receive your order and confirm it. Card details and payment data are handled by our certified payment processor; Partenaire Dozie never stores your card numbers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Pricing</div>
+      <h2>Clear and fair</h2>
+      <p>Buying is simple — browse for free and pay only for what you order. Shops choose a plan that fits their business.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price">
+        <h3>For buyers</h3>
+        <div class="amt">Free to use</div>
+        <p style="color:var(--slate);margin:0;">Pay only for the goods you order.</p>
+        <ul>
+          <li>Browse and order from local shops</li>
+          <li>Pay securely online</li>
+          <li>Escrow protection on every order</li>
+          <li>Raise a dispute if something’s wrong</li>
+        </ul>
+      </div>
+      <div class="price featured">
+        <h3>For shops — Mon Partenaire</h3>
+        <div class="amt">Plans from Free · Pro Plus 13,000 FCFA / month</div>
+        <p style="color:var(--slate);margin:0;">Point-of-sale and business management.</p>
+        <ul>
+          <li>Record sales &amp; track inventory</li>
+          <li>Customer credit &amp; reminders</li>
+          <li>Receive online orders from Partenaire Dozie</li>
+          <li>Staff, assets &amp; AI assistant on Pro Plus</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Contact</div>
+      <h2>We’re here to help</h2>
+      <p>Questions about an order, a shop, or a payment? Reach out any time — we respond quickly.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Get in touch</h3>
+        <div class="contact-line"><span class="lbl">WhatsApp</span><a href="https://wa.me/237621840952">+237 621 840 952</a></div>
+        <div class="contact-line"><span class="lbl">Email</span><a href="mailto:support@partenairedozie.com">support@partenairedozie.com</a></div>
+        <div class="contact-line"><span class="lbl">Regions</span><span>Cameroon &amp; Nigeria</span></div>
+        <div class="contact-line"><span class="lbl">Hours</span><span>Monday–Saturday, 8:00–18:00 WAT</span></div>
+      </div>
+      <div>
+        <h3 style="font-size:1.2rem;margin-bottom:10px;">Business details</h3>
+        <p class="legal">
+          <b style="color:var(--ink);">Partenaire Dozie</b><br/>
+          Operated by Peter Okafor<br/>
+          Online marketplace &amp; business software<br/>
+          Serving Cameroon and Nigeria
+        </p>
+        <p class="legal" style="margin-top:8px;">For order issues, refunds, or account questions, contact us on WhatsApp or by email and quote your order number.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- REFUND POLICY -->
+<section id="refunds" class="legal">
+  <div class="wrap" style="max-width:780px;">
+    <h2>Refund &amp; Dispute Policy</h2>
+    <p class="updated">Last updated: June 2026</p>
+    <p>Partenaire Dozie protects every online order with escrow. When you pay for an order, your payment is held securely and is only released to the shop after the order is delivered and you confirm it.</p>
+    <h3>Raising a dispute</h3>
+    <p>If your order is not delivered, arrives incomplete, or is not as described, you can raise a dispute from your order before confirming delivery. Raising a dispute pauses the release of funds to the shop while the issue is reviewed.</p>
+    <h3>Refunds</h3>
+    <p>Where a dispute is upheld, or an order is cancelled before delivery, the payment is refunded to the original payment method used (Mobile Money, OPay, bank, or card). Refunds are processed promptly once approved; the time for funds to appear depends on your payment provider. Orders already delivered and confirmed are generally not refundable except where required by law.</p>
+    <h3>How to request</h3>
+    <p>Contact us on WhatsApp at +237 621 840 952 or by email at support@partenairedozie.com with your order number, and we will help resolve it.</p>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- PRIVACY -->
+<section id="privacy" class="legal alt">
+  <div class="wrap" style="max-width:780px;">
+    <h2>Privacy Policy</h2>
+    <p class="updated">Last updated: June 2026</p>
+    <p>This policy explains what information Partenaire Dozie collects and how we use it.</p>
+    <h3>Information we collect</h3>
+    <p>To provide the service we collect the information you give us — such as your name, phone number, email address, and the details of the orders you place. Shops provide their business and product information.</p>
+    <h3>Payments</h3>
+    <p>Online payments are processed by our payment partner, Flutterwave. Your card and payment-account details are entered on their secure systems and are not stored by Partenaire Dozie. We receive only confirmation of whether a payment succeeded and the reference needed to manage your order.</p>
+    <h3>How we use your information</h3>
+    <p>We use your information to process and deliver orders, handle payments and refunds, provide customer support, and keep the service secure. We do not sell your personal information.</p>
+    <h3>Your choices</h3>
+    <p>You may request access to, correction of, or deletion of your personal information by contacting us at support@partenairedozie.com.</p>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- TERMS -->
+<section id="terms" class="legal">
+  <div class="wrap" style="max-width:780px;">
+    <h2>Terms of Service</h2>
+    <p class="updated">Last updated: June 2026</p>
+    <h3>About these terms</h3>
+    <p>By using Partenaire Dozie or Mon Partenaire, you agree to these terms. The services are operated by Peter Okafor ("Partenaire Dozie", "we").</p>
+    <h3>Orders &amp; payments</h3>
+    <p>Buyers place orders with independent shops through the marketplace and pay online through our payment partner. Payments are held in escrow and released to the shop after delivery is confirmed, as described in our Refund &amp; Dispute Policy. Prices are shown in the local currency of the shop (FCFA in Cameroon, Naira in Nigeria).</p>
+    <h3>Responsibilities</h3>
+    <p>Shops are responsible for the accuracy of their listings and for fulfilling orders. Buyers are responsible for providing correct delivery and contact details. You agree not to use the service for unlawful purposes.</p>
+    <h3>Liability</h3>
+    <p>We work to keep the service reliable and secure but provide it on an "as available" basis. To the extent permitted by law, our liability is limited to the value of the order in question.</p>
+    <h3>Contact</h3>
+    <p>Questions about these terms can be sent to support@partenairedozie.com.</p>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <a class="brand" href="#top" style="text-decoration:none;"><span class="mark">PD</span> Partenaire&nbsp;Dozie</a>
+    <div class="foot-links">
+      <a href="#about">About</a>
+      <a href="#how">How it works</a>
+      <a href="#payments">Payments</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#refunds">Refunds</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#terms">Terms</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="foot-legal">
+      <b>Partenaire Dozie</b> — online marketplace &amp; business software, operated by Peter Okafor, serving Cameroon and Nigeria.<br/>
+      Contact: +237 621 840 952 · support@partenairedozie.com · © 2026 Partenaire Dozie. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
